@@ -1,54 +1,53 @@
-# Online Ecommerce Platform
+# Online E-Commerce Platform
 
-A Java-based Online E-Commerce Platform developed using Object-Oriented Programming concepts and MySQL database connectivity through JDBC.
+A Java 17 console-based e-commerce project demonstrating OOP, inheritance, encapsulation, generic collections, synchronization, JDBC, MySQL, prepared statements and transaction-based order placement.
 
-## 📌 Project Overview
+## Requirements
+- JDK 17 or newer
+- MySQL 8.x
+- Maven 3.8+
 
-The Online E-Commerce Platform is designed to simulate a basic e-commerce system where users can interact with products and place orders.
+## Database setup
+Run `src/main/resources/db/schema.sql` in MySQL Workbench or the MySQL command line. It creates the `ecommerce` database and required tables and inserts one sample product.
 
-The project demonstrates core Java concepts such as:
+## Configure database credentials
+Set these environment variables in your operating system or IntelliJ Run Configuration:
+- `ECOM_DB_URL=jdbc:mysql://localhost:3306/ecommerce?useSSL=false&serverTimezone=UTC`
+- `ECOM_DB_USER=root` (or your MySQL user)
+- `ECOM_DB_PASSWORD=your_actual_mysql_password`
 
-- Object-Oriented Programming (OOP)
-- Classes and Objects
-- Encapsulation
-- Inheritance
-- Collections and Generics
-- Exception Handling
-- JDBC and MySQL Database Connectivity
+Never commit passwords or put them in Java source code. If a password was previously committed publicly, change it.
 
-## 🚀 Features
+## Run
+```bash
+mvn clean compile
+mvn exec:java
+```
 
-- User management
-- Buyer management
-- Seller management
-- Product management
-- Order management
-- MySQL database connectivity
-- CRUD operations
-- Console-based interaction
+Open this folder in IntelliJ IDEA as a Maven project and run `com.ecommerce.Main`.
 
-## 🛠️ Technologies Used
+## Features / concepts
+- OOP classes, encapsulation and inheritance (`Buyer` and `Seller` extend `User`)
+- Generic product catalogue using `Map`, `List` and `Optional`
+- Synchronized in-memory stock operations
+- JDBC using environment-based credentials, try-with-resources and `PreparedStatement`
+- Transactional order placement with row locking, stock validation, commit and rollback
 
-- **Java**
-- **MySQL**
-- **JDBC (Java Database Connectivity)**
-- **Git & GitHub**
-- **IntelliJ IDEA**
+## Project structure
+```
+src/main/java/com/ecommerce/
+  Buyer.java
+  DatabaseDAO.java
+  Main.java
+  Order.java
+  Product.java
+  ProductCatalog.java
+  Seller.java
+  User.java
+src/main/resources/db/schema.sql
+pom.xml
+README.md
+```
 
-## 📂 Project Structure
-
-```text
-Online-Ecommerce-Platform/
-│
-├── src/
-│   └── com/
-│       └── ecommerce/
-│           ├── Buyer.java
-│           ├── DatabaseDAO.java
-│           ├── Main.java
-│           ├── Order.java
-│           ├── Product.java
-│           ├── Seller.java
-│           └── User.java
-│
-└── OnlineEcommercePlatform.iml
+## Scope
+This is a Java console application. It is not a deployed JSP/Servlet website; a web UI, authentication flow and production payment gateway are not included.
