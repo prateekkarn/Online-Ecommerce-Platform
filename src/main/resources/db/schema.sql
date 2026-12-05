@@ -1,0 +1,8 @@
+CREATE DATABASE IF NOT EXISTS ecommerce;
+USE ecommerce;
+CREATE TABLE IF NOT EXISTS users(user_id INT PRIMARY KEY,name VARCHAR(100) NOT NULL,email VARCHAR(150) NOT NULL UNIQUE,mobile_no VARCHAR(20) NOT NULL,address VARCHAR(255) NOT NULL,role ENUM('BUYER','SELLER') NOT NULL);
+CREATE TABLE IF NOT EXISTS sellers(user_id INT PRIMARY KEY,shop_name VARCHAR(120) NOT NULL,gst_no VARCHAR(30),business_address VARCHAR(255) NOT NULL,CONSTRAINT fk_seller_user FOREIGN KEY(user_id) REFERENCES users(user_id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS products(product_id INT PRIMARY KEY,product_name VARCHAR(150) NOT NULL,price DECIMAL(12,2) NOT NULL CHECK(price>=0),category VARCHAR(100) NOT NULL,stock_quantity INT NOT NULL DEFAULT 0 CHECK(stock_quantity>=0),rating DECIMAL(2,1) NOT NULL DEFAULT 0 CHECK(rating>=0 AND rating<=5));
+CREATE TABLE IF NOT EXISTS orders(order_id INT PRIMARY KEY,buyer_id INT NOT NULL,total_amount DECIMAL(12,2) NOT NULL,status VARCHAR(30) NOT NULL DEFAULT 'Pending',payment_method VARCHAR(40) NOT NULL,shipping_address VARCHAR(255) NOT NULL,created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,CONSTRAINT fk_order_buyer FOREIGN KEY(buyer_id) REFERENCES users(user_id));
+CREATE TABLE IF NOT EXISTS order_items(order_id INT NOT NULL,product_id INT NOT NULL,quantity INT NOT NULL CHECK(quantity>0),unit_price DECIMAL(12,2) NOT NULL,PRIMARY KEY(order_id,product_id),CONSTRAINT fk_item_order FOREIGN KEY(order_id) REFERENCES orders(order_id) ON DELETE CASCADE,CONSTRAINT fk_item_product FOREIGN KEY(product_id) REFERENCES products(product_id));
+INSERT INTO products(product_id,product_name,price,category,stock_quantity,rating) VALUES(101,'Laptop',55000.00,'Electronics',10,4.5) ON DUPLICATE KEY UPDATE product_name=VALUES(product_name);
